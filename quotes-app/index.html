@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Random inspirational quotes with author attribution for Meta Display Glasses.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Random Quotes</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home" class="screen">
+      <header class="header">
+        <h1>Random Quote</h1>
+      </header>
+      <div class="content">
+        <div id="loading" class="loading-container">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Loading quotes...</div>
+        </div>
+
+        <div id="error" class="error-container hidden">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-message">Could not load quotes</div>
+          <button class="nav-item focusable" data-action="retry">Try Again</button>
+        </div>
+
+        <div id="quote-panel" class="quote-panel hidden">
+          <div class="quote-body">
+            <div class="quote-mark" aria-hidden="true"></div>
+            <blockquote class="quote-text" id="quote-text"></blockquote>
+          </div>
+          <p class="quote-author" id="quote-author"></p>
+          <button class="quote-next focusable" data-action="new-quote">Next quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

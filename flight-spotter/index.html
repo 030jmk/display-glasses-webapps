@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Spot aircraft in your field of view using GPS and head orientation on Meta Display Glasses.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Flight Spotter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home" class="screen">
+      <header class="header">
+        <h1>Flight Spotter</h1>
+        <span class="header-meta" id="mode-label">Demo</span>
+      </header>
+      <div class="content">
+        <div id="loading" class="loading-container hidden">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Scanning airspace...</div>
+        </div>
+
+        <div id="error" class="error-container hidden">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-message">Could not load flight data</div>
+          <button class="nav-item focusable" data-action="retry">Try Again</button>
+        </div>
+
+        <div id="spotter-panel" class="spotter-panel hidden">
+          <div class="sensor-row">
+            <span class="sensor-chip" id="location-chip">Frankfurt</span>
+            <span class="sensor-chip" id="heading-chip">---&deg;</span>
+            <span class="sensor-chip" id="sensor-chip">Sensors off</span>
+          </div>
+
+          <div id="in-view" class="flight-card hidden">
+            <div class="flight-card-label">In your view</div>
+            <div class="flight-callsign" id="match-callsign">---</div>
+            <div class="flight-offset" id="match-offset">---</div>
+            <div class="data-grid">
+              <div class="card">
+                <div class="card-subtitle">Altitude</div>
+                <div class="card-value" id="match-altitude">---</div>
+              </div>
+              <div class="card">
+                <div class="card-subtitle">Distance</div>
+                <div class="card-value" id="match-distance">---</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="no-view" class="empty-state hidden">
+            <div class="empty-icon">&#9992;</div>
+            <div class="empty-title">No aircraft in view</div>
+            <div class="empty-hint" id="no-view-hint">Start sensors and point at the sky.</div>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <button class="nav-item focusable" data-action="refresh">&#8635; Scan</button>
+        <button class="nav-item focusable" data-action="nearby">Nearby</button>
+        <button class="nav-item focusable" data-action="toggle-sensors">Sensors</button>
+      </nav>
+    </div>
+
+    <div id="nearby" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Nearby</h1>
+        <span class="header-meta" id="nearby-count">0</span>
+      </header>
+      <div class="content">
+        <p class="settings-hint">Sorted by alignment with your view. Enter for details.</p>
+        <div id="nearby-list" class="list-container"></div>
+      </div>
+    </div>
+
+    <div id="detail" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1 id="detail-callsign">Flight</h1>
+      </header>
+      <div class="content">
+        <div class="detail-hero">
+          <span class="flight-icon-xl">&#9992;</span>
+          <div class="detail-heading" id="detail-heading">---</div>
+        </div>
+        <div class="data-grid">
+          <div class="card">
+            <div class="card-subtitle">Altitude</div>
+            <div class="card-value" id="detail-altitude">---</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Distance</div>
+            <div class="card-value" id="detail-distance">---</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Speed</div>
+            <div class="card-value" id="detail-speed">---</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Heading</div>
+            <div class="card-value" id="detail-track">---</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-subtitle">View offset</div>
+          <div class="detail-offset" id="detail-offset">---</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

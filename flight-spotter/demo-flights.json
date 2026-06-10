@@ -1,0 +1,78 @@
+{
+  "source": "demo",
+  "timestamp": 0,
+  "aircraft": [
+    {
+      "callsign": "DLH456",
+      "icao": "3c675a",
+      "latitude": 50.28,
+      "longitude": 8.72,
+      "altitudeM": 9500,
+      "groundSpeedKts": 280,
+      "heading": 250
+    },
+    {
+      "callsign": "EWG12AB",
+      "icao": "3c494e",
+      "latitude": 50.05,
+      "longitude": 8.45,
+      "altitudeM": 3200,
+      "groundSpeedKts": 210,
+      "heading": 90
+    },
+    {
+      "callsign": "BAW983",
+      "icao": "4007f1",
+      "latitude": 49.95,
+      "longitude": 8.55,
+      "altitudeM": 10600,
+      "groundSpeedKts": 430,
+      "heading": 45
+    },
+    {
+      "callsign": "AFR1419",
+      "icao": "39c448",
+      "latitude": 50.18,
+      "longitude": 8.35,
+      "altitudeM": 8800,
+      "groundSpeedKts": 350,
+      "heading": 110
+    },
+    {
+      "callsign": "UAE74",
+      "icao": "8963f0",
+      "latitude": 50.35,
+      "longitude": 8.90,
+      "altitudeM": 11200,
+      "groundSpeedKts": 460,
+      "heading": 270
+    },
+    {
+      "callsign": "SWR1PA",
+      "icao": "4b1803",
+      "latitude": 50.12,
+      "longitude": 8.95,
+      "altitudeM": 5400,
+      "groundSpeedKts": 240,
+      "heading": 300
+    },
+    {
+      "callsign": "RYR86GH",
+      "icao": "4ca8a2",
+      "latitude": 50.00,
+      "longitude": 8.20,
+      "altitudeM": 2800,
+      "groundSpeedKts": 190,
+      "heading": 180
+    },
+    {
+      "callsign": "KLM645",
+      "icao": "484f45",
+      "latitude": 50.42,
+      "longitude": 8.50,
+      "altitudeM": 10100,
+      "groundSpeedKts": 410,
+      "heading": 200
+    }
+  ]
+}

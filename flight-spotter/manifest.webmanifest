@@ -1,0 +1,7 @@
+{
+  "name": "Flight Spotter",
+  "short_name": "Flights",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "display": "standalone"
+}

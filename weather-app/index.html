@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="5-day weather forecast with current conditions for Meta Display Glasses.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Weather</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home" class="screen">
+      <header class="header">
+        <h1>Weather</h1>
+        <span class="header-meta" id="location-label">Frankfurt am Main, Germany</span>
+      </header>
+      <div class="content">
+        <div id="loading" class="loading-container hidden">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Loading forecast...</div>
+        </div>
+
+        <div id="error" class="error-container hidden">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-message">Something went wrong</div>
+          <button class="nav-item focusable" data-action="refresh">Try Again</button>
+        </div>
+
+        <div id="weather-content" class="weather-content hidden">
+          <div class="current-weather card focusable" tabindex="0" data-action="view-today">
+            <div class="current-top">
+              <span class="weather-icon-lg" id="current-icon">&#9728;</span>
+              <div class="current-details">
+                <div class="current-temp" id="current-temp">--&deg;C</div>
+                <div class="current-condition" id="current-condition">--</div>
+              </div>
+            </div>
+            <div class="current-meta">
+              <span id="current-wind">Wind -- km/h</span>
+              <span id="current-updated">Updated --</span>
+            </div>
+          </div>
+
+          <h2 class="section-title">5-Day Forecast</h2>
+          <div id="forecast-list" class="list-container forecast-list"></div>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <button class="nav-item focusable" data-action="refresh">&#8635; Refresh</button>
+        <button class="nav-item focusable" data-action="settings">&#9873; Location</button>
+      </nav>
+    </div>
+
+    <div id="day-detail" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1 id="detail-day-name">Day</h1>
+      </header>
+      <div class="content">
+        <div class="detail-hero">
+          <span class="weather-icon-xl" id="detail-icon">&#9728;</span>
+          <div class="detail-temps">
+            <span class="detail-high" id="detail-high">--&deg;C</span>
+            <span class="detail-sep">/</span>
+            <span class="detail-low" id="detail-low">--&deg;C</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-subtitle">Condition</div>
+          <div class="detail-condition" id="detail-condition">--</div>
+        </div>
+        <div class="data-grid">
+          <div class="card">
+            <div class="card-subtitle">High</div>
+            <div class="card-value" id="detail-high-card">--&deg;C</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Low</div>
+            <div class="card-value detail-low-value" id="detail-low-card">--&deg;C</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Location</h1>
+      </header>
+      <div class="content">
+        <p class="settings-hint">Choose a city or use your current location.</p>
+        <button class="list-item focusable" data-action="use-gps">
+          <span class="list-item-icon">&#128205;</span>
+          <div class="list-item-content">
+            <div class="list-item-title">Use My Location</div>
+            <div class="list-item-meta">GPS from paired phone</div>
+          </div>
+        </button>
+        <div id="city-list" class="list-container city-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
