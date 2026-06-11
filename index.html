@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Meta Display Glasses web app experiments — quotes, weather, flight spotter, and more.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Display Glasses Web Apps</title>
+  <style>
+    :root {
+      --bg-primary: #1C1E21;
+      --bg-secondary: #0a0a0f;
+      --bg-card: #14141f;
+      --text-primary: #FFFFFF;
+      --text-secondary: #E4E6EB;
+      --text-muted: #B0B3B8;
+      --accent: #00d4ff;
+      --focus-glow: rgba(0, 212, 255, 0.4);
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      width: 600px;
+      height: 600px;
+      overflow: hidden;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      padding: 24px 20px 16px;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .content {
+      flex: 1;
+      padding: 0 20px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      text-decoration: none;
+      border: 2px solid transparent;
+      min-height: 88px;
+      transition: all 0.15s ease;
+      opacity: 0.8;
+    }
+
+    .app-link:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--focus-glow);
+      opacity: 1;
+      transform: scale(0.98);
+    }
+
+    .app-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+      width: 48px;
+      text-align: center;
+    }
+
+    .app-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .app-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .app-arrow {
+      font-size: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="header">
+      <h1>Web Apps</h1>
+      <p>Experiments for Meta Display Glasses</p>
+    </header>
+    <nav class="content">
+      <a class="app-link focusable" href="quotes-app/" tabindex="0">
+        <span class="app-icon">&#10077;</span>
+        <span class="app-info">
+          <span class="app-title">Quotes</span>
+          <span class="app-desc">Random inspirational quotes</span>
+        </span>
+        <span class="app-arrow">&#8594;</span>
+      </a>
+      <a class="app-link focusable" href="weather-app/" tabindex="0">
+        <span class="app-icon">&#9728;</span>
+        <span class="app-info">
+          <span class="app-title">Weather</span>
+          <span class="app-desc">5-day forecast with current conditions</span>
+        </span>
+        <span class="app-arrow">&#8594;</span>
+      </a>
+      <a class="app-link focusable" href="flight-spotter/" tabindex="0">
+        <span class="app-icon">&#9992;</span>
+        <span class="app-info">
+          <span class="app-title">Flight Spotter</span>
+          <span class="app-desc">Aircraft in your field of view</span>
+        </span>
+        <span class="app-arrow">&#8594;</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    (function() {
+      var links = Array.from(document.querySelectorAll('.app-link'));
+
+      document.addEventListener('keydown', function(e) {
+        var idx = links.indexOf(document.activeElement);
+
+        switch (e.key) {
+          case 'ArrowDown':
+          case 'ArrowRight':
+            e.preventDefault();
+            links[(idx + 1) % links.length].focus();
+            break;
+          case 'ArrowUp':
+          case 'ArrowLeft':
+            e.preventDefault();
+            links[(idx - 1 + links.length) % links.length].focus();
+            break;
+          case 'Enter':
+            if (document.activeElement.classList.contains('app-link')) {
+              e.preventDefault();
+              document.activeElement.click();
+            }
+            break;
+        }
+      });
+
+      if (links.length) links[0].focus();
+    })();
+  </script>
+</body>
+</html>
