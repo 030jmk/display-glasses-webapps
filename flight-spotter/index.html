@@ -38,6 +38,8 @@
           <div id="in-view" class="flight-card hidden">
             <div class="flight-card-label">In your view</div>
             <div class="flight-callsign" id="match-callsign">---</div>
+            <div class="flight-route" id="match-route">---</div>
+            <div class="flight-meta" id="match-airline">---</div>
             <div class="flight-offset" id="match-offset">---</div>
             <div class="data-grid">
               <div class="card">
@@ -47,6 +49,14 @@
               <div class="card">
                 <div class="card-subtitle">Distance</div>
                 <div class="card-value" id="match-distance">---</div>
+              </div>
+              <div class="card">
+                <div class="card-subtitle">Aircraft</div>
+                <div class="card-value card-value-sm" id="match-type">---</div>
+              </div>
+              <div class="card">
+                <div class="card-subtitle">Status</div>
+                <div class="card-value card-value-sm" id="match-status">---</div>
               </div>
             </div>
           </div>
@@ -85,9 +95,20 @@
       <div class="content">
         <div class="detail-hero">
           <span class="flight-icon-xl">&#9992;</span>
-          <div class="detail-heading" id="detail-heading">---</div>
+          <div class="detail-hero-text">
+            <div class="detail-route" id="detail-route">---</div>
+            <div class="detail-heading" id="detail-heading">---</div>
+          </div>
         </div>
         <div class="data-grid">
+          <div class="card">
+            <div class="card-subtitle">Airline</div>
+            <div class="card-value card-value-sm" id="detail-airline">---</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Registration</div>
+            <div class="card-value card-value-sm" id="detail-registration">---</div>
+          </div>
           <div class="card">
             <div class="card-subtitle">Altitude</div>
             <div class="card-value" id="detail-altitude">---</div>
@@ -103,6 +124,14 @@
           <div class="card">
             <div class="card-subtitle">Heading</div>
             <div class="card-value" id="detail-track">---</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Aircraft</div>
+            <div class="card-value card-value-sm" id="detail-type">---</div>
+          </div>
+          <div class="card">
+            <div class="card-subtitle">Status</div>
+            <div class="card-value card-value-sm" id="detail-status">---</div>
           </div>
         </div>
         <div class="card">

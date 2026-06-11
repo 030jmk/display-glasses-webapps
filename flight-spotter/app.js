@@ -21,6 +21,10 @@
       horizontal: 18,
       vertical: 14,
     },
+    demoDefaultView: {
+      heading: 14,
+      elevation: 34,
+    },
   };
 
   var state = {
@@ -148,6 +152,13 @@
   }
 
   function getViewDirection() {
+    if (!state.sensorsActive && state.dataSource === 'demo') {
+      return {
+        heading: CONFIG.demoDefaultView.heading,
+        elevation: CONFIG.demoDefaultView.elevation,
+      };
+    }
+
     var heading = state.orientation.alpha;
     if (heading === null || isNaN(heading)) heading = 0;
     var beta = state.orientation.beta;
@@ -155,6 +166,45 @@
     var elevation = 90 - beta;
     elevation = Math.max(-5, Math.min(85, elevation));
     return { heading: heading, elevation: elevation };
+  }
+
+  function formatRoute(origin, destination) {
+    if (origin && destination) return origin + ' \u2192 ' + destination;
+    if (origin) return 'From ' + origin;
+    if (destination) return 'To ' + destination;
+    return 'Route unknown';
+  }
+
+  function formatFlightMeta(aircraft) {
+    var parts = [];
+    if (aircraft.airline) parts.push(aircraft.airline);
+    if (aircraft.registration) parts.push(aircraft.registration);
+    return parts.length ? parts.join(' \u00B7 ') : 'Placeholder flight data';
+  }
+
+  function formatStatus(aircraft) {
+    if (aircraft.status) return aircraft.status;
+    if (aircraft.verticalRateFpm > 300) return 'Climb';
+    if (aircraft.verticalRateFpm < -300) return 'Descent';
+    return 'Cruise';
+  }
+
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text || '---';
+  }
+
+  function populateFlightCard(prefix, aircraft, distKm, offsetText) {
+    setText(prefix + '-callsign', aircraft.callsign);
+    setText(prefix + '-route', formatRoute(aircraft.origin, aircraft.destination));
+    if (prefix === 'match') {
+      setText('match-airline', formatFlightMeta(aircraft));
+      setText('match-offset', offsetText ? 'Aligned ' + offsetText : '---');
+      setText('match-altitude', formatAltitude(aircraft.altitudeM));
+      setText('match-distance', formatDistance(distKm));
+      setText('match-type', aircraft.aircraftType || 'Unknown');
+      setText('match-status', formatStatus(aircraft));
+    }
   }
 
   function formatAltitude(meters) {
@@ -260,11 +310,18 @@
       return {
         callsign: (ac.callsign || ac.flight || 'UNKNOWN').trim(),
         icao: ac.icao || ac.hex || '',
+        registration: ac.registration || '',
+        airline: ac.airline || '',
+        aircraftType: ac.aircraftType || ac.type || '',
+        origin: ac.origin || '',
+        destination: ac.destination || '',
+        status: ac.status || '',
         latitude: ac.latitude,
         longitude: ac.longitude,
         altitudeM: ac.altitudeM != null ? ac.altitudeM : ac.alt_baro || ac.alt_geom || 0,
         groundSpeedKts: ac.groundSpeedKts != null ? ac.groundSpeedKts : ac.gs || 0,
         heading: ac.heading != null ? ac.heading : ac.track || 0,
+        verticalRateFpm: ac.verticalRateFpm || 0,
       };
     });
   }
@@ -350,7 +407,8 @@
     }
     if (headingChip) {
       var view = getViewDirection();
-      headingChip.textContent = Math.round(view.heading) + '\u00B0 / ' + Math.round(view.elevation) + '\u00B0 up';
+      var suffix = state.sensorsActive ? '' : ' (demo)';
+      headingChip.textContent = Math.round(view.heading) + '\u00B0 / ' + Math.round(view.elevation) + '\u00B0 up' + suffix;
       headingChip.classList.toggle('active', state.sensorsActive);
     }
     if (sensorChip) {
@@ -378,17 +436,17 @@
     if (match) {
       inViewEl.classList.remove('hidden');
       noViewEl.classList.add('hidden');
-      document.getElementById('match-callsign').textContent = match.aircraft.callsign;
-      document.getElementById('match-offset').textContent = 'Aligned ' + match.offsetText;
-      document.getElementById('match-altitude').textContent = formatAltitude(match.aircraft.altitudeM);
-      document.getElementById('match-distance').textContent = formatDistance(match.distKm);
+      populateFlightCard('match', match.aircraft, match.distKm, match.offsetText);
     } else {
       inViewEl.classList.add('hidden');
       noViewEl.classList.remove('hidden');
       var nearest = ranked[0];
-      var hint = state.sensorsActive && nearest
-        ? 'Nearest: ' + nearest.aircraft.callsign + ' (' + nearest.offsetText + ')'
+      var hint = nearest
+        ? 'Nearest: ' + nearest.aircraft.callsign + ' (' + formatRoute(nearest.aircraft.origin, nearest.aircraft.destination) + ')'
         : 'Start sensors and point at the sky.';
+      if (!state.sensorsActive && state.dataSource === 'demo') {
+        hint = 'Demo mode: showing placeholder flights around Frankfurt.';
+      }
       document.getElementById('no-view-hint').textContent = hint;
     }
 
@@ -414,6 +472,9 @@
         '<div class="list-item-content">' +
           '<div class="list-item-title">' + item.aircraft.callsign + '</div>' +
           '<div class="list-item-meta">' +
+            formatRoute(item.aircraft.origin, item.aircraft.destination) +
+          '</div>' +
+          '<div class="list-item-meta">' +
             formatAltitude(item.aircraft.altitudeM) + ' \u00B7 ' + formatDistance(item.distKm) +
           '</div>' +
         '</div>' +
@@ -429,15 +490,19 @@
     if (!item) return;
 
     state.selectedAircraftIndex = rankedIndex;
-    document.getElementById('detail-callsign').textContent = item.aircraft.callsign;
-    document.getElementById('detail-heading').textContent =
-      'Track ' + Math.round(item.aircraft.heading) + '\u00B0';
-    document.getElementById('detail-altitude').textContent = formatAltitude(item.aircraft.altitudeM);
-    document.getElementById('detail-distance').textContent = formatDistance(item.distKm);
-    document.getElementById('detail-speed').textContent =
-      Math.round(item.aircraft.groundSpeedKts) + ' kts';
-    document.getElementById('detail-track').textContent = Math.round(item.aircraft.heading) + '\u00B0';
-    document.getElementById('detail-offset').textContent = item.offsetText;
+    var ac = item.aircraft;
+    setText('detail-callsign', ac.callsign);
+    setText('detail-route', formatRoute(ac.origin, ac.destination));
+    setText('detail-heading', formatFlightMeta(ac));
+    setText('detail-airline', ac.airline || 'Unknown');
+    setText('detail-registration', ac.registration || (ac.icao ? ac.icao.toUpperCase() : '---'));
+    setText('detail-altitude', formatAltitude(ac.altitudeM));
+    setText('detail-distance', formatDistance(item.distKm));
+    setText('detail-speed', Math.round(ac.groundSpeedKts) + ' kts');
+    setText('detail-track', Math.round(ac.heading) + '\u00B0');
+    setText('detail-type', ac.aircraftType || 'Unknown');
+    setText('detail-status', formatStatus(ac));
+    setText('detail-offset', item.offsetText);
   }
 
   function onOrientation(e) {
