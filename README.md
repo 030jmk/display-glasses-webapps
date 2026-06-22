@@ -13,6 +13,7 @@ The project is published via [GitHub Pages](https://pages.github.com/). Once Pag
 | Quotes | `https://030jmk.github.io/display-glasses-webapps/quotes-app/` |
 | Weather | `https://030jmk.github.io/display-glasses-webapps/weather-app/` |
 | Flight Spotter | `https://030jmk.github.io/display-glasses-webapps/flight-spotter/` |
+| Erste Hilfe | `https://030jmk.github.io/display-glasses-webapps/erste-hilfe-app/` |
 
 Replace the base URL if your GitHub username or repository name differs.
 
@@ -25,6 +26,7 @@ To load an app on the glasses, add the full HTTPS URL in the Meta AI app under *
 | [`quotes-app/`](quotes-app/) | Random inspirational quotes with author attribution |
 | [`weather-app/`](weather-app/) | 5-day weather forecast with current conditions |
 | [`flight-spotter/`](flight-spotter/) | Spot aircraft in your field of view (demo + optional live ADS-B via Cloudflare Worker) |
+| [`erste-hilfe-app/`](erste-hilfe-app/) | First aid assistant — emergency schema and six Leitsymptom islands (German, based on Johanniter brochure) |
 
 Each app is self-contained (`index.html`, `styles.css`, `app.js`) and follows the Meta Display Glasses web app constraints: fixed 600×600 viewport, focus-based D-pad navigation, dark additive-friendly theme, and the `mrbd-web-app-capable` meta tag.
 

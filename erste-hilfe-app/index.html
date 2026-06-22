@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Erste-Hilfe-Assistent für Meta Display Glasses — Notfall-Schema und Leitsymptome.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Erste Hilfe</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home" class="screen hidden">
+      <header class="header">
+        <h1>Erste Hilfe</h1>
+        <span class="header-meta">112</span>
+      </header>
+      <div class="content">
+        <div id="loading" class="loading-container">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Lade Inhalte...</div>
+        </div>
+        <div id="error" class="error-container hidden">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-message">Inhalte nicht geladen</div>
+          <button class="nav-item focusable" data-action="retry">Erneut versuchen</button>
+        </div>
+        <div id="home-panel" class="home-panel hidden">
+          <p class="home-tagline">Jede Sekunde zählt</p>
+          <button class="cta-btn focusable primary" data-action="emergency">Notfall — jetzt helfen</button>
+          <button class="list-item focusable" data-action="islands">
+            <span class="list-item-icon">&#9878;</span>
+            <div class="list-item-content">
+              <div class="list-item-title">Leitsymptome</div>
+              <div class="list-item-meta">6 Lerninseln durchsuchen</div>
+            </div>
+          </button>
+          <button class="list-item focusable" data-action="notruf">
+            <span class="list-item-icon">&#128222;</span>
+            <div class="list-item-content">
+              <div class="list-item-title">Notruf 112</div>
+              <div class="list-item-meta">Die 5 W</div>
+            </div>
+          </button>
+          <p class="source-note" id="source-note"></p>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <button class="nav-item focusable" data-action="schema-ref">Schema</button>
+        <button class="nav-item focusable" data-action="prevention">Vorbeugen</button>
+      </nav>
+    </div>
+
+    <div id="symptoms" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Leitsymptom</h1>
+      </header>
+      <div class="content">
+        <p class="settings-hint">Was springt Ihnen am stärksten ins Auge?</p>
+        <div id="symptoms-list" class="list-container"></div>
+      </div>
+    </div>
+
+    <div id="wizard" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="wizard-exit">&#8592;</button>
+        <h1 id="wizard-title">Notfall</h1>
+        <span class="header-meta" id="wizard-progress"></span>
+      </header>
+      <div class="content">
+        <div class="chip-row" id="wizard-island-chip"></div>
+        <div class="step-card" id="wizard-step-card">
+          <h2 class="step-title" id="wizard-step-title"></h2>
+          <ul class="bullet-list" id="wizard-bullets"></ul>
+          <div id="wizard-pruefen" class="branch-panel hidden">
+            <p class="branch-label">Erweckbar?</p>
+            <div class="branch-row">
+              <button class="branch-btn focusable" data-action="branch-awake" data-value="yes">Ja</button>
+              <button class="branch-btn focusable" data-action="branch-awake" data-value="no">Nein</button>
+            </div>
+            <p class="branch-label">Atmung normal?</p>
+            <div class="branch-row">
+              <button class="branch-btn focusable" data-action="branch-breath" data-value="yes">Ja</button>
+              <button class="branch-btn focusable" data-action="branch-breath" data-value="no">Nein</button>
+            </div>
+            <p class="branch-hint" id="branch-hint"></p>
+          </div>
+          <div id="wizard-paket-check" class="paket-check hidden">
+            <p class="branch-label">PAKET-Checkliste</p>
+            <ul class="check-list" id="paket-check-list"></ul>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <button class="nav-item focusable" data-action="wizard-back">Zurück</button>
+        <button class="nav-item focusable primary" data-action="wizard-next">Weiter</button>
+      </nav>
+    </div>
+
+    <div id="islands" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Lerninseln</h1>
+      </header>
+      <div class="content">
+        <p class="settings-hint">Sechs Leitsymptome — Enter für Details</p>
+        <div id="islands-list" class="list-container"></div>
+      </div>
+    </div>
+
+    <div id="island-detail" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1 id="island-detail-title">Lerninsel</h1>
+      </header>
+      <div class="content scroll-content">
+        <div class="info-section">
+          <h3 class="section-label">Das erkennen Sie</h3>
+          <ul class="bullet-list" id="island-recognition"></ul>
+        </div>
+        <div class="info-section">
+          <h3 class="section-label">Maßnahmenpaket</h3>
+          <ul class="bullet-list accent" id="island-massnahmen"></ul>
+        </div>
+        <div class="info-section">
+          <h3 class="section-label">Notfälle im Detail</h3>
+          <div id="island-conditions-list" class="list-container compact"></div>
+        </div>
+        <button class="nav-item focusable primary" data-action="start-wizard-island">Notfall mit dieser Insel</button>
+      </div>
+    </div>
+
+    <div id="condition-detail" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1 id="condition-title">Notfall</h1>
+      </header>
+      <div class="content scroll-content">
+        <div class="info-section">
+          <h3 class="section-label">Erkennen</h3>
+          <ul class="bullet-list" id="condition-recognition"></ul>
+        </div>
+        <div class="info-section">
+          <h3 class="section-label">So helfen Sie</h3>
+          <ul class="bullet-list accent" id="condition-steps"></ul>
+        </div>
+        <div class="info-box hidden" id="condition-info-box">
+          <span class="info-box-label">INFO</span>
+          <p id="condition-info"></p>
+        </div>
+        <button class="nav-item focusable primary" data-action="start-wizard-island">Notfall mit dieser Insel</button>
+      </div>
+    </div>
+
+    <div id="notruf" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Notruf</h1>
+      </header>
+      <div class="content">
+        <div class="emergency-number" id="notruf-number">112</div>
+        <p class="settings-hint" id="notruf-subtitle"></p>
+        <ul class="numbered-list" id="notruf-list"></ul>
+      </div>
+    </div>
+
+    <div id="schema-ref" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Notfall-Schema</h1>
+      </header>
+      <div class="content scroll-content" id="schema-ref-content"></div>
+    </div>
+
+    <div id="prevention" class="screen hidden">
+      <header class="header">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Vorbeugen</h1>
+      </header>
+      <div class="content scroll-content" id="prevention-content"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

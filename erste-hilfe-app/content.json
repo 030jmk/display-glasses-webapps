@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "source": "Fit in Erster Hilfe (Johanniter)",
+    "locale": "de",
+    "attribution": "Inhalte angelehnt an die Broschüre „Fit in Erster Hilfe“ der Johanniter"
+  },
+  "emergencyNumber": "112",
+  "schema": [
+    {
+      "id": "sehen",
+      "title": "Sehen",
+      "bullets": [
+        "Bewahren Sie Ruhe und verschaffen Sie sich einen Überblick.",
+        "Unfallursache und mögliche Gefahren erkennen.",
+        "Anzahl der Betroffenen feststellen.",
+        "Verletzungen, Erkrankungen und Verhalten beobachten.",
+        "Gefahren: Benzin, Verkehr, Feuer, Strom."
+      ]
+    },
+    {
+      "id": "schuetzen",
+      "title": "Schützen",
+      "bullets": [
+        "Eigen- und Fremdsicherung zuerst.",
+        "Warnblinker, Warnweste, Warndreieck.",
+        "Einmalhandschuhe bei Kontakt mit Körperflüssigkeiten.",
+        "Beatmungstuch oder Beatmungshilfe bei Beatmung.",
+        "Kein Heldentum — Grenzen realistisch einschätzen."
+      ]
+    },
+    {
+      "id": "retten",
+      "title": "Retten",
+      "bullets": [
+        "Personen aus dem Gefahrenbereich bringen.",
+        "Bei Bewusstlosigkeit: Rautek-Rettungsgriff.",
+        "Feuer, Rauch oder auslaufende Stoffe: sicheren Ort.",
+        "Nur wenn Sie sich nicht selbst gefährden."
+      ]
+    },
+    {
+      "id": "pruefen",
+      "title": "Prüfen",
+      "bullets": [
+        "Ansprechen: Bewusstsein oder erweckbar?",
+        "Atmung prüfen (normal oder nicht).",
+        "Körper auf Verletzungen absuchen.",
+        "Lebenswichtige Funktionen im Blick halten."
+      ]
+    },
+    {
+      "id": "notruf",
+      "title": "Notruf",
+      "bullets": [
+        "112 anrufen oder andere Helfer bitten.",
+        "5 W: Wo, Was, Wie viele, Welche Verletzungen.",
+        "Warten auf Rückfragen der Leitstelle.",
+        "Betroffenen nicht allein lassen wenn möglich."
+      ]
+    },
+    {
+      "id": "helfen",
+      "title": "Helfen",
+      "bullets": [
+        "Lebensrettende Maßnahmen zuerst.",
+        "Maßnahmenpaket zum Leitsymptom anwenden.",
+        "HLW, stabile Seitenlage oder Wundversorgung je nach Fall.",
+        "Bis professionelle Hilfe übernimmt."
+      ]
+    }
+  ],
+  "paket": {
+    "title": "PAKET",
+    "subtitle": "Bei jedem Notfall wichtig",
+    "items": [
+      "Bewusstsein und Atmung immer wieder prüfen.",
+      "Notruf: Wenn nötig, schon erledigt?",
+      "Eigenwärme erhalten (Rettungsdecke über und unter dem Betroffenen).",
+      "Trösten und betreuen: Da sein, Kontakt, abschirmen, zuhören."
+    ]
+  },
+  "notruf": {
+    "title": "Notruf 112",
+    "subtitle": "Die 5 W",
+    "items": [
+      "Wo ist es passiert?",
+      "Was ist passiert?",
+      "Wie viele Verletzte oder Erkrankte?",
+      "Welche Verletzungen oder Erkrankungen?",
+      "Warten Sie auf Rückfragen!"
+    ]
+  },
+  "islands": [
+    {
+      "id": "nicht-erweckbar",
+      "number": 1,
+      "title": "Nicht erweckbar",
+      "shortHint": "Bewusstlos, atmet aber",
+      "leitsymptom": "Der Betroffene wacht nicht auf, atmet aber.",
+      "recognition": [
+        "Wacht nicht auf beim Ansprechen und Rütteln.",
+        "Atmet normal oder unregelmäßig.",
+        "Bewusstsein gestört — Muskulatur erschlafft."
+      ],
+      "massnahmenpaket": [
+        "Stabile Seitenlage",
+        "Mund öffnen für freien Abfluss von Erbrochenem",
+        "PAKET"
+      ],
+      "helfenSteps": [
+        "Betroffenen ansprechen und an der Schulter rütteln.",
+        "Bei fehlender Reaktion: stabile Seitenlage.",
+        "Kopf überstrecken, Mund öffnen.",
+        "Atmung weiter beobachten.",
+        "Rettungsdecke für Wärme und Beruhigung."
+      ],
+      "conditions": [
+        {
+          "id": "bewusstlosigkeit",
+          "title": "Bewusstlosigkeit",
+          "recognition": [
+            "Keine Reaktion auf Ansprache.",
+            "Atmung vorhanden.",
+            "Ursachen: Schock, Kopfverletzung, Hitze/Kälte, Unterzuckerung."
+          ],
+          "steps": [
+            "Stabile Seitenlage durchführen.",
+            "Mund öffnen, Atemwege frei halten.",
+            "PAKET: Prüfen, Notruf, Wärme, Betreuung."
+          ],
+          "info": "Erbrochenes und erschlaffte Zunge können Atemwege blockieren — Seitenlage verhindert das."
+        },
+        {
+          "id": "krampfanfall",
+          "title": "Krampfanfall",
+          "recognition": [
+            "Unwillkürliche Muskelzuckungen.",
+            "Bewusstsein oft aufgehoben.",
+            "Nach Anfall oft müde und verwirrt."
+          ],
+          "steps": [
+            "Gefahren beseitigen, nicht festhalten.",
+            "Kopf schützen, nicht in den Mund greifen.",
+            "Nach dem Anfall: stabile Seitenlage wenn bewusstlos.",
+            "Anfalldauer und Zeit notieren für Notruf."
+          ],
+          "info": "Große Krampfanfälle: 112. Kleine Anfälle bei bekanntem Epilepsie-Patient können anders beurteilt werden."
+        }
+      ],
+      "prevention": [
+        "Helm tragen zum Schutz vor Kopfverletzungen.",
+        "Bei Diabetes: Unterzuckerung vermeiden.",
+        "Bei Hitze und Kälte angemessen schützen."
+      ]
+    },
+    {
+      "id": "keine-atemung",
+      "number": 2,
+      "title": "Keine Atmung",
+      "shortHint": "Nicht erweckbar, keine Atmung",
+      "leitsymptom": "Nicht erweckbar und keine normale Atmung.",
+      "recognition": [
+        "Keine Reaktion auf Ansprache.",
+        "Keine normale Atmung (kein Atemzug).",
+        "Atmung und Herz-Kreislauf ausgefallen."
+      ],
+      "massnahmenpaket": [
+        "Herz-Lungen-Wiederbelebung (HLW)",
+        "Automatisierter externer Defibrillator (AED) wenn verfügbar",
+        "PAKET"
+      ],
+      "helfenSteps": [
+        "Oberkörper freimachen, auf festem Untergrund.",
+        "30x Brustkorb drücken (5–6 cm tief, 100–120/min).",
+        "2x beatmen (Mund zu Mund oder Mund zu Nase).",
+        "Wechsel bis Rettungsdienst oder AED übernimmt.",
+        "AED einschalten und Anweisungen befolgen."
+      ],
+      "conditions": [
+        {
+          "id": "hlw",
+          "title": "Herz-Lungen-Wiederbelebung",
+          "recognition": [
+            "Bewusstlos und keine Atmung.",
+            "Kreislaufstillstand."
+          ],
+          "steps": [
+            "Handmitte auf Brust, zweite Hand darauf, Arme gestreckt.",
+            "30x drücken, dann 2x beatmen.",
+            "Kopf überstrecken, Nase zuhalten.",
+            "Nicht aufhören bis Hilfe da oder Patient atmet.",
+            "Dann stabile Seitenlage."
+          ],
+          "info": "Nur 2 Beatmungsversuche, dann wieder 30 Kompressionen. Bei Kontaktgiften nur mit Hilfsmitteln beatmen."
+        },
+        {
+          "id": "aed",
+          "title": "AED (Defibrillator)",
+          "recognition": [
+            "Patient bewusstlos, keine Atmung.",
+            "AED am Ort verfügbar."
+          ],
+          "steps": [
+            "AED einschalten, Anweisungen befolgen.",
+            "Oberkörper freimachen, Elektroden ankleben.",
+            "Während Analyse und Schock: nicht berühren.",
+            "HLW nach Schock unbedingt fortsetzen."
+          ],
+          "info": "AED ergänzt HLW, ersetzt sie nicht. HLW nach Schock weiterführen."
+        },
+        {
+          "id": "stromunfall",
+          "title": "Stromunfall",
+          "recognition": [
+            "Strommarken an Ein-/Austrittsstellen.",
+            "Bewusstlos oder keine Atmung möglich."
+          ],
+          "steps": [
+            "Stromzufuhr unterbrechen (Niederspannung).",
+            "Bei Hochspannung: 20 m Abstand, Fachpersonal.",
+            "Dann Maßnahmenpaket je nach Symptomatik.",
+            "Verbrennungen steril abdecken."
+          ],
+          "info": "Hochspannung: Stichwort „Hochspannungsunfall“ beim Notruf."
+        },
+        {
+          "id": "ertrinken",
+          "title": "Ertrinkungsunfall",
+          "recognition": [
+            "Rettung aus dem Wasser nötig.",
+            "Oft keine Atmung nach Bergung."
+          ],
+          "steps": [
+            "Eigenschutz: professionelle Hilfe alarmieren.",
+            "Nach Bergung HLW wenn keine Atmung.",
+            "Auch ohne Beschwerden: Krankenhaus-Abklärung nötig."
+          ],
+          "info": "Wasser in den Atemwegen kann später Entzündungen verursachen."
+        }
+      ],
+      "prevention": [
+        "Herzgesundheit: Bewegung, kein Rauchen.",
+        "AED-Standorte im Betrieb kennen.",
+        "Bei Wasser: Schwimmfähigkeit und Aufsicht."
+      ]
+    },
+    {
+      "id": "probleme-brust",
+      "number": 3,
+      "title": "Probleme in der Brust",
+      "shortHint": "Brustschmerzen, Atemnot",
+      "leitsymptom": "Schmerzen in der Brust, Atemnot, Angst.",
+      "recognition": [
+        "Schmerzen in der Brust, Ausstrahlung möglich.",
+        "Blasse, kalte, feuchte Haut, blaue Lippen.",
+        "Schnelle, flache Atmung, Unruhe und Angst.",
+        "Hinweise auf Brustkorbverletzung."
+      ],
+      "massnahmenpaket": [
+        "Oberkörper hochlagern (atemunterstützende Lagerung)",
+        "Beenende Kleidung öffnen",
+        "Frischluft zuführen",
+        "PAKET mit Atemanweisungen"
+      ],
+      "helfenSteps": [
+        "Betroffenen hochlagern, anlehnen erlauben.",
+        "Kleidung am Brustkorb öffnen.",
+        "Fenster öffnen für Frischluft.",
+        "Langsam tief atmen vorzeigen und beruhigen.",
+        "Bei Wunde: Wundversorgung (siehe Verletzungen)."
+      ],
+      "conditions": [
+        {
+          "id": "herzinfarkt",
+          "title": "Herzinfarkt",
+          "recognition": [
+            "Stechender Schmerz hinter dem Brustbein.",
+            "Ausstrahlung in Arm, Hals, Bauch oder Rücken.",
+            "Schweiß, Übelkeit, Angst."
+          ],
+          "steps": [
+            "Hochlagern, Ruhe, keine körperliche Belastung.",
+            "112 — Zeitpunkt des Beginns mitteilen.",
+            "Keine Aufregung erzeugen.",
+            "Atemanweisungen und Betreuung (PAKET)."
+          ],
+          "info": "Blutgerinnsel verschließt Herzkranzgefäße — schnelle Hilfe entscheidend."
+        },
+        {
+          "id": "angina",
+          "title": "Angina pectoris",
+          "recognition": [
+            "Brustschmerz bei Belastung, bessert in Ruhe.",
+            "Kann Vorboter eines Herzinfarkts sein."
+          ],
+          "steps": [
+            "Ruhe und Schonung.",
+            "Hochlagern und beruhigen.",
+            "Bei länger anhaltenden Schmerzen: 112."
+          ],
+          "info": "Vorübergehendes Notfallbild — kann in Herzinfarkt übergehen."
+        },
+        {
+          "id": "asthma",
+          "title": "Asthma bronchiale",
+          "recognition": [
+            "Keuchende Atmung, Atemnot.",
+            "Patient kennt oft sein Spray."
+          ],
+          "steps": [
+            "Hochlagern, beruhigen.",
+            "Spray nach Patientenanweisung.",
+            "Frischluft, enge Kleidung öffnen.",
+            "Bei Verschlechterung: 112."
+          ],
+          "info": "Schwerer Anfall kann anaphylaktischen Schock auslösen."
+        },
+        {
+          "id": "fremdkoerper-atem",
+          "title": "Fremdkörper in den Atemwegen",
+          "recognition": [
+            "Husten, Atemnot, kann nicht sprechen.",
+            "Bläuliche Hautfarbe."
+          ],
+          "steps": [
+            "Bei starkem Husten: Husten fördern.",
+            "Bei Versagen: 5 Rückenschläge, dann Bauchstöße.",
+            "Bewusstlos: HLW beginnen.",
+            "112 sofort."
+          ],
+          "info": "Bei Kindern und Erwachsenen unterschiedliche Technik beachten."
+        }
+      ],
+      "prevention": [
+        "Herzgesundheit: Bewegung, Blutdruck, kein Rauchen.",
+        "Asthma-Medikation bereithalten.",
+        "Bei Herzerkrankung: Belastung dosieren."
+      ]
+    },
+    {
+      "id": "verletzungen",
+      "number": 4,
+      "title": "Verletzungen",
+      "shortHint": "Wunden, Blutung, Schock",
+      "leitsymptom": "Sichtbare Verletzungen, Blutung, Schmerzen.",
+      "recognition": [
+        "Wunden, Blutungen, Verbrennungen.",
+        "Blasse, kalte, feuchte Haut (Schock).",
+        "Schmerzen, Bewegungseinschränkung."
+      ],
+      "massnahmenpaket": [
+        "Starke Blutung stillen",
+        "Schock bekämpfen (Wärme, Lagerung)",
+        "Wundversorgung",
+        "PAKET"
+      ],
+      "helfenSteps": [
+        "Bei starker Blutung: direkten Druck auf Wunde.",
+        "Hochlagern bei Schockzeichen.",
+        "Wunde reinigen und steril abdecken.",
+        "Abgetrennte Teile kühlen und mitbringen.",
+        "Rettungsdecke gegen Unterkühlung."
+      ],
+      "conditions": [
+        {
+          "id": "starke-blutung",
+          "title": "Starke Blutung",
+          "recognition": [
+            "Blut strömt oder pulsiert stark.",
+            "Blasse Haut, Schockzeichen."
+          ],
+          "steps": [
+            "Druck auf Wunde (Hand, Verband).",
+            "Hochlagern, betroffenes Gebiet hoch.",
+            "Druckverband wenn möglich.",
+            "112 bei starker oder anhaltender Blutung."
+          ],
+          "info": "Lebensgefahr durch Blutverlust — Blutung zuerst stillen."
+        },
+        {
+          "id": "schock",
+          "title": "Schock",
+          "recognition": [
+            "Blass, kaltschweißig, zittrig.",
+            "Schneller Puls, Unruhe oder Bewusstseinsstörung."
+          ],
+          "steps": [
+            "Ursache wenn möglich beseitigen (z. B. Blutung).",
+            "Flach lagern, Beine hoch (wenn kein Herz-/Atemproblem).",
+            "Wärme durch Rettungsdecke.",
+            "Beruhigen und beobachten."
+          ],
+          "info": "Kreislaufreaktion — lebensgefährlich."
+        },
+        {
+          "id": "verbrennung",
+          "title": "Verbrennung / Verbrühung",
+          "recognition": [
+            "Rötung, Blasen, geschmolzene Kleidung.",
+            "Schmerzen, mögliche Bewusstseinsstörung."
+          ],
+          "steps": [
+            "Kleidung nur wenn nicht festhaftend entfernen.",
+            "Mit kühlem (nicht eiskaltem) Wasser kühlen 10–20 Min.",
+            "Steril abdecken, keine Salben ohne Anweisung.",
+            "112 bei großflächigen oder tiefen Verbrennungen."
+          ],
+          "info": "Kein Eis direkt auf die Haut. Kleidung an Brandwunden oft stehen lassen."
+        },
+        {
+          "id": "wundversorgung",
+          "title": "Wundversorgung",
+          "recognition": [
+            "Offene Wunde, Schmutz oder Fremdkörper."
+          ],
+          "steps": [
+            "Handschuhe anziehen.",
+            "Wunde mit sterilem Material abdecken.",
+            "Fremdkörper tief in der Wunde nicht entfernen.",
+            "Druckverband bei Blutung."
+          ],
+          "info": "Kleine Wunden: reinigen und trocken abdecken."
+        }
+      ],
+      "prevention": [
+        "Sicherheit im Alltag: Stolperfallen, scharfe Werkzeuge.",
+        "Schutzkleidung bei Arbeit und Sport.",
+        "Verbandkasten und Rettungsdecke im Auto."
+      ]
+    },
+    {
+      "id": "probleme-kopf",
+      "number": 5,
+      "title": "Probleme im Kopf",
+      "shortHint": "Kopfschmerz, Bewusstseinsstörung",
+      "leitsymptom": "Symptome am Kopf: Schmerz, Benommenheit, Krampf.",
+      "recognition": [
+        "Kopfschmerzen, Übelkeit, Erbrechen.",
+        "Bewusstseinsstörung oder Verwirrtheit.",
+        "Lähmungen, Sprachstörungen, Gesichtsasymmetrie.",
+        "Hinweise auf Sturz oder Unfall."
+      ],
+      "massnahmenpaket": [
+        "Ruhig lagern, Kopf leicht erhöht",
+        "Bei Bewusstlosigkeit: stabile Seitenlage",
+        "Körpertemperatur beachten (Wärme/Kälte)",
+        "PAKET"
+      ],
+      "helfenSteps": [
+        "Betroffenen ruhig lagern.",
+        "Kopf leicht erhöht wenn kein Verdacht auf Wirbelsäulenverletzung.",
+        "Bei Bewusstlosigkeit: stabile Seitenlage.",
+        "Bei Schlaganfall: Seitenlage, Zeitpunkt notieren.",
+        "Nichts essen oder trinken geben."
+      ],
+      "conditions": [
+        {
+          "id": "schlaganfall",
+          "title": "Schlaganfall",
+          "recognition": [
+            "Lähmung einer Gesichtshalfte, Arm oder Bein.",
+            "Sprachstörung, starke Kopfschmerzen.",
+            "FAST: Face, Arms, Speech, Time."
+          ],
+          "steps": [
+            "112 — „vermuteter Schlaganfall“.",
+            "Ruhig lagern, Kopf leicht erhöht.",
+            "Seitenlage wenn bewusstlos.",
+            "Zeitpunkt des Beginns notieren."
+          ],
+          "info": "Zeit ist kritisch — schnelle Klinik kann Folgeschäden reduzieren."
+        },
+        {
+          "id": "gehirnerschuetterung",
+          "title": "Gehirnerschütterung / Kopfverletzung",
+          "recognition": [
+            "Sturz oder Schlag auf den Kopf.",
+            "Übelkeit, Erbrechen, Benommenheit.",
+            "Mögliche Bewusstlosigkeit."
+          ],
+          "steps": [
+            "Ruhig lagern, beobachten.",
+            "112 bei Erbrechen, Bewusstseinsstörung oder Krampf.",
+            "Kein Alkohol, keine Medikamente ohne Arzt.",
+            "Stabile Seitenlage wenn bewusstlos."
+          ],
+          "info": "Auch scheinbar leichte Kopfverletzungen können ernst sein."
+        },
+        {
+          "id": "sonnenstich",
+          "title": "Sonnenstich / Hitzschlag",
+          "recognition": [
+            "Hitzexposition, heiße trockene Haut (Hitzschlag).",
+            "Kopfschmerzen, Übelkeit, Bewusstseinsstörung."
+          ],
+          "steps": [
+            "In Schatten oder kühlen Raum bringen.",
+            "Kleidung öffnen, kühlen mit feuchten Tüchern.",
+            "Hochlagern der Beine bei Kreislaufproblemen.",
+            "112 bei Bewusstseinsstörung."
+          ],
+          "info": "Kein kaltes Wasser über den ganzen Körper — langsam kühlen."
+        },
+        {
+          "id": "unterkuehlung",
+          "title": "Unterkühlung",
+          "recognition": [
+            "Zittern, dann mögliches Zittern-Stopp.",
+            "Bewusstseinsstörung, kalte Haut."
+          ],
+          "steps": [
+            "Aus Kälte bringen, nasse Kleidung entfernen.",
+            "Langsam erwärmen, Rettungsdecke.",
+            "Kein Alkohol, kein direktes Feuer auf Haut.",
+            "112 bei starker Unterkühlung."
+          ],
+          "info": "Langsam erwärmen — schnelles Erwärmen kann Schock auslösen."
+        }
+      ],
+      "prevention": [
+        "Helm bei Sport und Verkehr.",
+        "Schlaganfall-Risiko: Blutdruck, wenig Salz.",
+        "Bei Hitze: Kopfbedeckung und Flüssigkeit.",
+        "Bei Kälte: trockene, warme Kleidung."
+      ]
+    },
+    {
+      "id": "probleme-bauch",
+      "number": 6,
+      "title": "Probleme im Bauch",
+      "shortHint": "Bauchschmerz, Vergiftung",
+      "leitsymptom": "Schmerzen oder Probleme im Bauchraum.",
+      "recognition": [
+        "Bauchschmerzen, Übelkeit, Erbrechen.",
+        "Bewusstseinsstörung bei Unterzuckerung.",
+        "Hinweise auf Vergiftung oder Unfall."
+      ],
+      "massnahmenpaket": [
+        "Schonende Lagerung (oft halbsitzend)",
+        "Kein Essen oder Trinken ohne Anweisung",
+        "Bei Bewusstlosigkeit: stabile Seitenlage",
+        "PAKET"
+      ],
+      "helfenSteps": [
+        "Betroffenen schonend lagern, oft halbsitzend.",
+        "Nichts zu essen oder trinken geben.",
+        "Bei Diabetes-Unterzuckerung: Traubenzucker wenn bewusst.",
+        "Bei Bewusstlosigkeit: stabile Seitenlage.",
+        "112 bei starken Schmerzen oder Bewusstseinsstörung."
+      ],
+      "conditions": [
+        {
+          "id": "vergiftung",
+          "title": "Vergiftung",
+          "recognition": [
+            "Übelkeit, Erbrechen, Bewusstseinsstörung.",
+            "Hinweise auf Giftstoffe, Geruch, leere Packungen."
+          ],
+          "steps": [
+            "112 und Giftnotruf (je nach Land).",
+            "Nicht zum Erbrechen anregen ohne Anweisung.",
+            "Reste des Gifts sichern für Ärzte.",
+            "Bei Bewusstlosigkeit: stabile Seitenlage."
+          ],
+          "info": "Kein Milch oder Wasser ohne Rücksprache mit Giftzentrum."
+        },
+        {
+          "id": "diabetes",
+          "title": "Diabetes — Unterzuckerung",
+          "recognition": [
+            "Zittern, Schwitzen, Verwirrtheit.",
+            "Bewusstseinsstörung bis Bewusstlosigkeit.",
+            "Patient kennt oft seine Erkrankung."
+          ],
+          "steps": [
+            "Wenn bei Bewusstsein: Traubenzucker oder süßer Saft.",
+            "Wenn bewusstlos: keine Flüssigkeit — stabile Seitenlage.",
+            "112 rufen.",
+            "Insulin und BZ-Messgerät bereithalten für Rettungsdienst."
+          ],
+          "info": "Unterzuckerung kann schnell lebensgefährlich werden."
+        },
+        {
+          "id": "bauchverletzung",
+          "title": "Verletzung im Bauchraum",
+          "recognition": [
+            "Stumpfer oder stechender Bauchschmerz.",
+            "Bauchdeckenanspannung, Schockzeichen."
+          ],
+          "steps": [
+            "Halbsitzende Schonlagerung.",
+            "Kein Essen, kein Trinken.",
+            "112 — innere Verletzung möglich.",
+            "Wärme und Betreuung (PAKET)."
+          ],
+          "info": "Stich- oder Schussverletzungen: Objekt nicht entfernen."
+        }
+      ],
+      "prevention": [
+        "Diabetes: regelmäßige Mahlzeiten, Traubenzucker mitführen.",
+        "Gifte und Medikamente sicher lagern.",
+        "Lebensmittelhygiene beachten."
+      ]
+    }
+  ]
+}
