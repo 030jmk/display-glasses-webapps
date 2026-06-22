@@ -6,7 +6,7 @@
     storageKey: 'mdg_flight_spotter',
     demoUrl: 'demo-flights.json',
     // Set this to your Cloudflare Worker URL after deploy (see README.md).
-    proxyUrl: '',
+    proxyUrl: 'https://flight-spotter-api.yc5tpn2ry6.workers.dev',
     api: {
       radiusNm: 50,
       cacheDuration: 15000,
