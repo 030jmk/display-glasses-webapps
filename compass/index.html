@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="FPS-style compass HUD with heading and GPS coordinates for Meta Display Glasses.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Compass</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home" class="screen">
+      <div class="hud-frame">
+        <div class="hud-vignette"></div>
+
+        <div class="compass-band">
+          <div class="compass-window">
+            <div class="compass-marker" aria-hidden="true"></div>
+            <div class="compass-tape" id="compass-tape"></div>
+          </div>
+        </div>
+
+        <div class="heading-readout">
+          <div class="heading-degrees" id="heading-degrees">000</div>
+          <div class="heading-cardinal" id="heading-cardinal">N</div>
+        </div>
+
+        <div class="crosshair" aria-hidden="true">
+          <span class="crosshair-h"></span>
+          <span class="crosshair-v"></span>
+          <span class="crosshair-dot"></span>
+        </div>
+
+        <div class="hud-status">
+          <div class="hud-footer">
+            <span class="hud-chip hidden" id="mode-chip">Demo</span>
+            <span class="hud-chip" id="tilt-chip">--&deg;</span>
+          </div>
+          <div class="hud-footer hud-footer-gps">
+            <span class="hud-chip" id="lat-chip">--&deg;</span>
+            <span class="hud-chip" id="lon-chip">--&deg;</span>
+            <span class="hud-chip" id="gps-chip">GPS...</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-bar hidden" id="demo-nav">
+        <button class="nav-item focusable" data-action="retry-sensors">Retry sensors</button>
+      </nav>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

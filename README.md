@@ -14,6 +14,8 @@ The project is published via [GitHub Pages](https://pages.github.com/). Once Pag
 | Weather | `https://030jmk.github.io/display-glasses-webapps/weather-app/` |
 | Flight Spotter | `https://030jmk.github.io/display-glasses-webapps/flight-spotter/` |
 | Erste Hilfe | `https://030jmk.github.io/display-glasses-webapps/erste-hilfe-app/` |
+| Compass | `https://030jmk.github.io/display-glasses-webapps/compass/` |
+| VBB | `https://030jmk.github.io/display-glasses-webapps/vbb/` |
 
 Replace the base URL if your GitHub username or repository name differs.
 
@@ -27,6 +29,8 @@ To load an app on the glasses, add the full HTTPS URL in the Meta AI app under *
 | [`weather-app/`](weather-app/) | 5-day weather forecast with current conditions |
 | [`flight-spotter/`](flight-spotter/) | Spot aircraft in your field of view (demo + optional live ADS-B via Cloudflare Worker) |
 | [`erste-hilfe-app/`](erste-hilfe-app/) | First aid assistant — emergency schema and six Leitsymptom islands (German, based on Johanniter brochure) |
+| [`compass/`](compass/) | FPS-style compass HUD with live heading from device orientation |
+| [`vbb/`](vbb/) | Berlin & Brandenburg transit — nearby stops and live departures with delays |
 
 Each app is self-contained (`index.html`, `styles.css`, `app.js`) and follows the Meta Display Glasses web app constraints: fixed 600×600 viewport, focus-based D-pad navigation, dark additive-friendly theme, and the `mrbd-web-app-capable` meta tag.
 
